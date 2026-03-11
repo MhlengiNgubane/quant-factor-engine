@@ -1,0 +1,38 @@
+universe:
+  tickers: [AAPL, MSFT, NVDA, AMZN, GOOGL, JPM, GS, BAC, SPY, QQQ, XOM, JNJ]
+  benchmark: SPY
+  start_date: "2018-01-01"
+  end_date:   "2024-12-31"
+
+factors:
+  lookbacks:
+    momentum_12m: 252
+    momentum_1m:  21
+    momentum_3m:  63
+    volatility:   63
+    mean_reversion: 20
+    quality_window: 252
+  zscore_window: 252       # cross-sectional z-score lookback
+
+portfolio:
+  rebalance_freq: "M"     # month-end
+  max_weight: 0.35
+  min_weight: 0.00
+  transaction_cost_bps: 10
+  risk_free_rate: 0.05
+
+optimization:
+  objectives: [max_sharpe, min_vol, risk_parity, equal_weight]
+  n_bootstrap: 1000
+
+backtesting:
+  train_years: 3
+  test_years:  1
+  walk_forward_steps: 12   # months per step
+
+risk:
+  confidence: 0.95
+  var_window: 252
+  mc_sims: 10000
+  garch_p: 1
+  garch_q: 1
